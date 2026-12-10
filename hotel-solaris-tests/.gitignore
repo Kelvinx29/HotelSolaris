@@ -34,6 +34,8 @@ reports/re_ejecuciones/
 !reports/ciclo2_kelvina.xml
 !reports/resumen_jonathanb.csv
 !reports/resumen_kelvina.csv
+!reports/ciclo1_josem.html
+!reports/ciclo2_josem.html
 
 # Capturas temporales: versionar solo los fallos confirmados del ciclo 1.
 screenshots/*
@@ -47,6 +49,8 @@ screenshots/*
 !screenshots/test_registrar_pago_jonathanb_test_tc_pag_08_rechazar_montos_invalidos_y_metodo_ausente_ciclo1.png
 !screenshots/test_registrar_pago_jonathanb_test_tc_pag_09_rechazar_excedente_sin_justificacion_ciclo1.png
 !screenshots/test_registrar_pago_jonathanb_test_tc_pag_10_aceptar_excedente_justificado_ciclo1.png
+!screenshots/test_crear_reserva_josem_11_20_test_tc_res_17_rango_cruza_fin_de_mes_ciclo1.png
+!screenshots/test_crear_reserva_josem_11_20_test_tc_res_18_rango_anio_bisiesto_ciclo1.png
 
 # Selenium y navegadores
 *.log
