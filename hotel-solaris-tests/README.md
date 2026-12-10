@@ -10,8 +10,8 @@ Los escenarios de CU-02 Crear reserva se distribuyen entre cuatro integrantes:
 
 | Integrante | Archivo | Casos | Estado |
 |---|---|---|---|
-| Cristal Pinilla | `test_crear_reserva_cristalp_01_10.py` | `TC-RES-01` a `TC-RES-10` | Pendientes; son placeholders omitidos |
-| Jose Matos | `test_crear_reserva_josem_11_20.py` | `TC-RES-11` a `TC-RES-20` | Pendientes; son placeholders omitidos |
+| Cristal Pinilla | `test_crear_reserva_cristalp_01_10.py` | `TC-RES-01` a `TC-RES-10` | Pendientes; C1 6/10, C2 10/10 |
+| Jose Matos | `test_crear_reserva_josem_11_20.py` | `TC-RES-11` a `TC-RES-20` | Implementados; C1 8/10, C2 10/10 |
 | Jonathan Briceño | `test_crear_reserva_jonathanb_21_30.py` | `TC-RES-21` a `TC-RES-30` | Implementados; C1 6/10, C2 10/10 |
 | Kelvin Atencio | `test_crear_reserva_kelvina_31_40.py` | `TC-RES-31` a `TC-RES-40` | Implementados; C1 3/10, C2 10/10 |
 
