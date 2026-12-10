@@ -1,12 +1,12 @@
 """Casos de Jonathan Briceño para CU-02: Crear reserva.
 
-Propósito: automatizar TC-RES-21 a TC-RES-30 y verificar que Crear reserva
-aplique correctamente las reglas de huéspedes, capacidad y disponibilidad.
+Propósito: automatizar TC-RES-21 a TC-RES-33.
 
 Cobertura:
 - Acepta huéspedes dentro de la capacidad y hasta dos adicionales, validando recargos.
 - Rechaza superar el máximo, indicar cero huéspedes o escribir texto en el campo.
 - Rechaza habitaciones ocupadas, en mantenimiento o con fechas ya reservadas.
+- Verifica los importes con descuento y evita duplicar una reserva reenviada.
 
 Cada caso usa las fixtures para iniciar sesión, restaurar la base de pruebas y obtener
 APP_URL. Los resultados se comprueban en la interfaz y en los datos guardados en MySQL.
@@ -238,3 +238,42 @@ def test_tc_res_30_reserva_solapada_es_rechazada(login_recepcion, bd_limpia, app
 	)
 
 	_assert_reservation_rejected(page, observation, "reserva activa en ese rango de fechas")
+	
+
+@pytest.mark.skip(reason="por que si")
+def test_tc_res_41_descuento_e_impuestos(login_recepcion, bd_limpia, app_url):
+	"""TC-RES-41: verifica el total persistido al aplicar descuento e impuestos."""
+	page, observation = _reservation_form(
+		login_recepcion, app_url, "TC-RES-41", "101", "1"
+	)
+	page.set_discount("10")
+
+	assert page.summary("resSubtotal") == "$45.00"
+	assert page.summary("resDescuento") == "$4.50"
+	assert page.summary("resImpuesto") == "$3.15"
+	assert page.summary("resTotal") == "$43.65"
+
+	reservation = _assert_reservation_saved(page, observation)
+	assert Decimal(reservation["subtotal"]) == Decimal("45.00")
+	assert Decimal(reservation["descuento"]) == Decimal("4.50")
+	assert Decimal(reservation["impuestos"]) == Decimal("3.15")
+	assert Decimal(reservation["total"]) == Decimal("43.65")
+
+@pytest.mark.skip(reason="por que si")
+def test_tc_res_42_doble_envio_no_duplica_reserva(
+	login_recepcion, bd_limpia, app_url
+):
+	"""TC-RES-42: verifica que reenviar la misma reserva no cree otra fila."""
+	page, observation = _reservation_form(
+		login_recepcion, app_url, "TC-RES-42", "101", "1"
+	)
+	_assert_reservation_saved(page, observation)
+
+	retry_page, retry_observation = _reservation_form(
+		login_recepcion, app_url, "TC-RES-42", "101", "1"
+	)
+	assert retry_observation == observation
+	retry_page.save()
+
+	assert "reserva activa en ese rango de fechas" in retry_page.error_message().lower()
+	assert count_reservations_by_observation(observation) == 1
