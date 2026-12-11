@@ -1,0 +1,12 @@
+=== Demostración: descuento, estado y servicios ===
+...                                                                      [100%]
+- generated xml file: C:\Users\kelvi\Documents\Presentacion_HotelSolaris_Kelvin\Demo\salidas\demo_resultados.xml -
+- Generated html report: file:///C:/Users/kelvi/Documents/Presentacion_HotelSolaris_Kelvin/Demo/salidas/demo_resultados.html -
+3 passed in 26.69s
+=== Demostración: descuento, estado y servicios ===
+...                                                                      [100%]
+- generated xml file: C:\Users\kelvi\Documents\Presentacion_HotelSolaris_Kelvin\Demo\salidas\demo_resultados.xml -
+- Generated html report: file:///C:/Users/kelvi/Documents/Presentacion_HotelSolaris_Kelvin/Demo/salidas/demo_resultados.html -
+3 passed in 27.92s
+=== MODO REPLAY ===
+Resultados cargados de replay.xml: 10/10 aprobadas.

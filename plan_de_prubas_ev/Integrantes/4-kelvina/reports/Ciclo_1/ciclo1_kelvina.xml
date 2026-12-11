@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="10" time="88.746" timestamp="2026-12-09T23:35:13.399896-05:00" hostname="kelvin"><testcase classname="tests.test_crear_reserva_kelvina_31_40" name="test_tc_res_31_descuento_cero" time="8.557"><failure message="AssertionError: La habitacion ya tiene una reserva activa en ese rango de fechas.&#10;assert False&#10; +  where False = is_on_reservations_page()&#10; +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E714350&gt;.is_on_reservations_page">login_recepcion = &lt;selenium.webdriver.edge.webdriver.WebDriver (session="15342344504baa4195133e634d40f1a0")&gt;
+bd_limpia = None, app_url = 'http://localhost:55999'
+
+    def test_tc_res_31_descuento_cero(login_recepcion, bd_limpia, app_url):
+    	"""TC-RES-31: un descuento de 0 % no resta importe al total."""
+    	page, observation = _form(login_recepcion, app_url, "TC-RES-31", discount="0")
+    
+    	assert page.summary("resNoches") == "1"
+    	assert page.summary("resSubtotal") == "$45.00"
+    	assert page.summary("resDescuento") == "$0.00"
+    	assert page.summary("resImpuesto") == "$3.15"
+    	assert page.summary("resTotal") == "$48.15"
+    
+&gt;   	reservation = _assert_saved(page, observation)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_crear_reserva_kelvina_31_40.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E714350&gt;
+observation = 'AUTO-TEST-KA-TC-RES-31'
+
+    def _assert_saved(page: CrearReservaPage, observation: str) -&gt; dict:
+    	"""Confirma el guardado en la interfaz y una única fila en la base de pruebas."""
+    	page.save()
+&gt;   	assert page.is_on_reservations_page(), page.error_message()
+E    AssertionError: La habitacion ya tiene una reserva activa en ese rango de fechas.
+E    assert False
+E     +  where False = is_on_reservations_page()
+E     +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E714350&gt;.is_on_reservations_page
+
+tests\test_crear_reserva_kelvina_31_40.py:94: AssertionError</failure></testcase><testcase classname="tests.test_crear_reserva_kelvina_31_40" name="test_tc_res_32_descuento_uno" time="7.942"><failure message="AssertionError: La habitacion ya tiene una reserva activa en ese rango de fechas.&#10;assert False&#10; +  where False = is_on_reservations_page()&#10; +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E956D50&gt;.is_on_reservations_page">login_recepcion = &lt;selenium.webdriver.edge.webdriver.WebDriver (session="a870af52611629b7bb3b7b8ff31779f0")&gt;
+bd_limpia = None, app_url = 'http://localhost:55999'
+
+    def test_tc_res_32_descuento_uno(login_recepcion, bd_limpia, app_url):
+    	"""TC-RES-32: el descuento mínimo de 1 % se calcula sobre la tarifa de habitación."""
+    	page, observation = _form(login_recepcion, app_url, "TC-RES-32", discount="1")
+    
+    	expected_discount = (Decimal("45.00") * Decimal("0.01")).quantize(CENTAVO)
+    	assert expected_discount == Decimal("0.45")
+    	assert page.summary("resDescuento") == "$0.45"
+    	assert page.summary("resSubtotal") == "$45.00"
+    	assert page.summary("resImpuesto") == "$3.15"
+    	assert page.summary("resTotal") == "$47.70"
+    
+&gt;   	reservation = _assert_saved(page, observation)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_crear_reserva_kelvina_31_40.py:136: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E956D50&gt;
+observation = 'AUTO-TEST-KA-TC-RES-32'
+
+    def _assert_saved(page: CrearReservaPage, observation: str) -&gt; dict:
+    	"""Confirma el guardado en la interfaz y una única fila en la base de pruebas."""
+    	page.save()
+&gt;   	assert page.is_on_reservations_page(), page.error_message()
+E    AssertionError: La habitacion ya tiene una reserva activa en ese rango de fechas.
+E    assert False
+E     +  where False = is_on_reservations_page()
+E     +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E956D50&gt;.is_on_reservations_page
+
+tests\test_crear_reserva_kelvina_31_40.py:94: AssertionError</failure></testcase><testcase classname="tests.test_crear_reserva_kelvina_31_40" name="test_tc_res_33_descuento_99" time="8.133"><failure message="AssertionError: La habitacion ya tiene una reserva activa en ese rango de fechas.&#10;assert False&#10; +  where False = is_on_reservations_page()&#10; +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E863F90&gt;.is_on_reservations_page">login_recepcion = &lt;selenium.webdriver.edge.webdriver.WebDriver (session="c6c9bb287cbf02115074576e9f2e81ef")&gt;
+bd_limpia = None, app_url = 'http://localhost:55999'
+
+    def test_tc_res_33_descuento_99(login_recepcion, bd_limpia, app_url):
+    	"""TC-RES-33: acepta el descuento máximo de dos dígitos y refleja el cálculo."""
+    	page, observation = _form(login_recepcion, app_url, "TC-RES-33", discount="99")
+    
+    	expected_discount = (Decimal("45.00") * Decimal("0.99")).quantize(CENTAVO)
+    	assert expected_discount == Decimal("44.55")
+    	assert page.summary("resDescuento") == "$44.55"
+    	assert page.summary("resSubtotal") == "$45.00"
+    	assert page.summary("resImpuesto") == "$3.15"
+    	assert page.summary("resTotal") == "$3.60"
+    
+&gt;   	reservation = _assert_saved(page, observation)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_crear_reserva_kelvina_31_40.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E863F90&gt;
+observation = 'AUTO-TEST-KA-TC-RES-33'
+
+    def _assert_saved(page: CrearReservaPage, observation: str) -&gt; dict:
+    	"""Confirma el guardado en la interfaz y una única fila en la base de pruebas."""
+    	page.save()
+&gt;   	assert page.is_on_reservations_page(), page.error_message()
+E    AssertionError: La habitacion ya tiene una reserva activa en ese rango de fechas.
+E    assert False
+E     +  where False = is_on_reservations_page()
+E     +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E863F90&gt;.is_on_reservations_page
+
+tests\test_crear_reserva_kelvina_31_40.py:94: AssertionError</failure></testcase><testcase classname="tests.test_crear_reserva_kelvina_31_40" name="test_tc_res_34_descuento_no_numerico" time="9.461" /><testcase classname="tests.test_crear_reserva_kelvina_31_40" name="test_tc_res_35_estado_pendiente" time="8.216"><failure message="AssertionError: La habitacion ya tiene una reserva activa en ese rango de fechas.&#10;assert False&#10; +  where False = is_on_reservations_page()&#10; +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E8D80D0&gt;.is_on_reservations_page">login_recepcion = &lt;selenium.webdriver.edge.webdriver.WebDriver (session="02520d70e5188b1ec282cd5179392d7a")&gt;
+bd_limpia = None, app_url = 'http://localhost:55999'
+
+    def test_tc_res_35_estado_pendiente(login_recepcion, bd_limpia, app_url):
+    	"""TC-RES-35: guarda una reserva nueva con estado Pendiente."""
+    	page, observation = _form(login_recepcion, app_url, "TC-RES-35", status_value="1")
+    
+    	assert _selected_status(page) == "1"
+&gt;   	reservation = _assert_saved(page, observation)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_crear_reserva_kelvina_31_40.py:177: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E8D80D0&gt;
+observation = 'AUTO-TEST-KA-TC-RES-35'
+
+    def _assert_saved(page: CrearReservaPage, observation: str) -&gt; dict:
+    	"""Confirma el guardado en la interfaz y una única fila en la base de pruebas."""
+    	page.save()
+&gt;   	assert page.is_on_reservations_page(), page.error_message()
+E    AssertionError: La habitacion ya tiene una reserva activa en ese rango de fechas.
+E    assert False
+E     +  where False = is_on_reservations_page()
+E     +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E8D80D0&gt;.is_on_reservations_page
+
+tests\test_crear_reserva_kelvina_31_40.py:94: AssertionError</failure></testcase><testcase classname="tests.test_crear_reserva_kelvina_31_40" name="test_tc_res_36_estado_confirmada" time="8.844"><failure message="AssertionError: La habitacion ya tiene una reserva activa en ese rango de fechas.&#10;assert False&#10; +  where False = is_on_reservations_page()&#10; +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E8685D0&gt;.is_on_reservations_page">login_recepcion = &lt;selenium.webdriver.edge.webdriver.WebDriver (session="04e50dd1e443cebd24e0363aa65930b5")&gt;
+bd_limpia = None, app_url = 'http://localhost:55999'
+
+    def test_tc_res_36_estado_confirmada(login_recepcion, bd_limpia, app_url):
+    	"""TC-RES-36: guarda una reserva nueva con estado Confirmada."""
+    	page, observation = _form(login_recepcion, app_url, "TC-RES-36", status_value="2")
+    
+    	assert _selected_status(page) == "2"
+&gt;   	reservation = _assert_saved(page, observation)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_crear_reserva_kelvina_31_40.py:186: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E8685D0&gt;
+observation = 'AUTO-TEST-KA-TC-RES-36'
+
+    def _assert_saved(page: CrearReservaPage, observation: str) -&gt; dict:
+    	"""Confirma el guardado en la interfaz y una única fila en la base de pruebas."""
+    	page.save()
+&gt;   	assert page.is_on_reservations_page(), page.error_message()
+E    AssertionError: La habitacion ya tiene una reserva activa en ese rango de fechas.
+E    assert False
+E     +  where False = is_on_reservations_page()
+E     +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E8685D0&gt;.is_on_reservations_page
+
+tests\test_crear_reserva_kelvina_31_40.py:94: AssertionError</failure></testcase><testcase classname="tests.test_crear_reserva_kelvina_31_40" name="test_tc_res_37_estado_cancelada" time="8.694"><failure message="AssertionError: La habitacion ya tiene una reserva activa en ese rango de fechas.&#10;assert False&#10; +  where False = is_on_reservations_page()&#10; +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E98AE90&gt;.is_on_reservations_page">login_recepcion = &lt;selenium.webdriver.edge.webdriver.WebDriver (session="80a1548d38abd9c0b9b96cd9c9bd2543")&gt;
+bd_limpia = None, app_url = 'http://localhost:55999'
+
+    def test_tc_res_37_estado_cancelada(login_recepcion, bd_limpia, app_url):
+    	"""TC-RES-37: permite crear directamente una reserva Cancelada desde el selector."""
+    	page, observation = _form(login_recepcion, app_url, "TC-RES-37", status_value="3")
+    
+    	assert _selected_status(page) == "3"
+&gt;   	reservation = _assert_saved(page, observation)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_crear_reserva_kelvina_31_40.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E98AE90&gt;
+observation = 'AUTO-TEST-KA-TC-RES-37'
+
+    def _assert_saved(page: CrearReservaPage, observation: str) -&gt; dict:
+    	"""Confirma el guardado en la interfaz y una única fila en la base de pruebas."""
+    	page.save()
+&gt;   	assert page.is_on_reservations_page(), page.error_message()
+E    AssertionError: La habitacion ya tiene una reserva activa en ese rango de fechas.
+E    assert False
+E     +  where False = is_on_reservations_page()
+E     +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E98AE90&gt;.is_on_reservations_page
+
+tests\test_crear_reserva_kelvina_31_40.py:94: AssertionError</failure></testcase><testcase classname="tests.test_crear_reserva_kelvina_31_40" name="test_tc_res_38_estado_en_curso" time="8.337" /><testcase classname="tests.test_crear_reserva_kelvina_31_40" name="test_tc_res_39_estado_finalizada" time="7.908" /><testcase classname="tests.test_crear_reserva_kelvina_31_40" name="test_tc_res_40_dos_servicios_activos" time="8.611"><failure message="AssertionError: La habitacion ya tiene una reserva activa en ese rango de fechas.&#10;assert False&#10; +  where False = is_on_reservations_page()&#10; +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E974B90&gt;.is_on_reservations_page">login_recepcion = &lt;selenium.webdriver.edge.webdriver.WebDriver (session="2c8dd6edfad55029b2fb5678ed158093")&gt;
+bd_limpia = None, app_url = 'http://localhost:55999'
+
+    def test_tc_res_40_dos_servicios_activos(login_recepcion, bd_limpia, app_url):
+    	"""TC-RES-40: asocia dos servicios activos y guarda el mismo importe mostrado."""
+    	services = fetch_all(
+    		"SELECT id_servicio, nombre_servicio, precio "
+    		"FROM servicios WHERE activo = 1 ORDER BY id_servicio LIMIT 2"
+    	)
+    	assert len(services) == 2, "Se requieren al menos dos servicios activos."
+    	service_ids = [str(service["id_servicio"]) for service in services]
+    	services_total = sum(Decimal(str(service["precio"])) for service in services)
+    	subtotal = Decimal("45.00") + services_total
+    	tax = (subtotal * TASA_IMPUESTO).quantize(CENTAVO, rounding=ROUND_HALF_UP)
+    	total = subtotal + tax
+    
+    	page, observation = _form(
+    		login_recepcion,
+    		app_url,
+    		"TC-RES-40",
+    		service_ids=tuple(service_ids),
+    	)
+    
+    	assert set(page.selected_service_ids()) == set(service_ids)
+    	assert page.summary("resServicios") == _money(services_total)
+    	assert page.summary("resSubtotal") == _money(subtotal)
+    	assert page.summary("resImpuesto") == _money(tax)
+    	assert page.summary("resTotal") == _money(total)
+    
+&gt;   	reservation = _assert_saved(page, observation)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_crear_reserva_kelvina_31_40.py:249: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E974B90&gt;
+observation = 'AUTO-TEST-KA-TC-RES-40'
+
+    def _assert_saved(page: CrearReservaPage, observation: str) -&gt; dict:
+    	"""Confirma el guardado en la interfaz y una única fila en la base de pruebas."""
+    	page.save()
+&gt;   	assert page.is_on_reservations_page(), page.error_message()
+E    AssertionError: La habitacion ya tiene una reserva activa en ese rango de fechas.
+E    assert False
+E     +  where False = is_on_reservations_page()
+E     +    where is_on_reservations_page = &lt;pages.crear_reserva_page.CrearReservaPage object at 0x0000012D4E974B90&gt;.is_on_reservations_page
+
+tests\test_crear_reserva_kelvina_31_40.py:94: AssertionError</failure></testcase></testsuite></testsuites>
